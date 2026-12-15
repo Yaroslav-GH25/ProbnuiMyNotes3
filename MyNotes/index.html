@@ -1,0 +1,249 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ярослав — Мои конспекты</title>
+    <link rel="stylesheet" href="/Styles/style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- Верхняя панель -->
+        <header class="header">
+
+            <div class="profile">
+                <div class="logo">Я</div>
+                <span class="username">Ярослав</span>
+            </div>
+
+            <div class="status">
+                <span class="status-lightning">ϟ</span>
+                <span>Активный</span>
+                <span class="status-dot"></span>
+            </div>
+
+        </header>
+
+
+        <!-- Центральная область записи -->
+        <main class="main-content">
+
+            <section class="recorder">
+
+                <div class="microphone-area">
+
+                    <div class="sound-waves left-waves">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <button class="microphone-button">
+                        <svg viewBox="0 0 64 64" fill="none">
+                            <rect x="24" y="5" width="16"
+                                  height="31" rx="8"
+                                  fill="currentColor"/>
+
+                            <path d="M14 29V32C14 42 22 50 32 50C42 50 50 42 50 32V29"
+                                  stroke="currentColor"
+                                  stroke-width="5"
+                                  stroke-linecap="round"/>
+
+                            <path d="M32 50V59M23 59H41"
+                                  stroke="currentColor"
+                                  stroke-width="5"
+                                  stroke-linecap="round"/>
+                        </svg>
+                    </button>
+
+                    <div class="sound-waves right-waves">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                </div>
+
+                <h1>Начать запись</h1>
+                <p>Нажмите, чтобы начать запись</p>
+
+            </section>
+
+
+            <!-- Список конспектов -->
+            <section class="notes-section">
+
+                <div class="notes-header">
+                    <h2>Мои конспекты</h2>
+                    <a href="#" class="all-notes">
+                        Все записи <span>→</span>
+                    </a>
+                </div>
+
+                <div class="notes-container">
+
+                    <!-- Конспект 1 -->
+                   <article class="note-card" data-note-id="demo-1">>
+
+                        <div class="note-icon">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <path d="M5 10C12 7 19 9 24 13V39C19 35 12 33 5 36V10Z"
+                                      stroke="currentColor"
+                                      stroke-width="3"
+                                      stroke-linejoin="round"/>
+
+                                <path d="M43 10C36 7 29 9 24 13V39C29 35 36 33 43 36V10Z"
+                                      stroke="currentColor"
+                                      stroke-width="3"
+                                      stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+
+                        <div class="note-info">
+                            <h3>Законы Ньютона</h3>
+                            <p>Физика • 10 декабря, 14:32</p>
+                        </div>
+
+                        <div class="note-actions">
+
+                            <button class="action-button chat-button"
+                                    aria-label="Чат по конспекту">
+                                <svg viewBox="0 0 40 40" fill="none">
+                                    <path d="M20 5C28 5 34 11 34 19C34 27 28 33 20 33C12 33 6 27 6 19C6 11 12 5 20 5Z"
+                                          stroke="currentColor"
+                                          stroke-width="2.5"/>
+                                    <path d="M20 9L25 12L25 18L31 21L29 27L23 29L19 34L14 30L9 29L10 22L6 18L10 13L16 13L20 9Z"
+                                          stroke="currentColor"
+                                          stroke-width="2"
+                                          stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+
+                            <button class="action-button delete-button"
+                                    aria-label="Удалить конспект">
+                                <svg viewBox="0 0 40 40" fill="none">
+                                    <path d="M10 12H30M16 12V8H24V12M13 12L15 33H25L27 12"
+                                          stroke="currentColor"
+                                          stroke-width="2.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M18 17V28M22 17V28"
+                                          stroke="currentColor"
+                                          stroke-width="2"/>
+                                </svg>
+                            </button>
+
+                        </div>
+
+                    </article>
+
+
+                    <!-- Конспект 2 -->
+                    <article class="note-card" data-note-id="demo-2">                       <div class="note-icon">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <path d="M5 10C12 7 19 9 24 13V39C19 35 12 33 5 36V10Z"
+                                      stroke="currentColor"
+                                      stroke-width="3"
+                                      stroke-linejoin="round"/>
+                                <path d="M43 10C36 7 29 9 24 13V39C29 35 36 33 43 36V10Z"
+                                      stroke="currentColor"
+                                      stroke-width="3"
+                                      stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+
+                        <div class="note-info">
+                            <h3>Причины Первой мировой войны</h3>
+                            <p>История • 9 декабря, 16:20</p>
+                        </div>
+
+                        <div class="note-actions">
+                            <button class="action-button chat-button"
+                                    aria-label="Чат по конспекту">
+                                <span class="chat-symbol">✳</span>
+                            </button>
+
+                            <button class="action-button delete-button"
+                                    aria-label="Удалить конспект">
+                                <svg viewBox="0 0 40 40" fill="none">
+                                    <path d="M10 12H30M16 12V8H24V12M13 12L15 33H25L27 12"
+                                          stroke="currentColor"
+                                          stroke-width="2.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M18 17V28M22 17V28"
+                                          stroke="currentColor"
+                                          stroke-width="2"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                    </article>
+
+
+                    <!-- Конспект 3 -->
+                   <article class="note-card" data-note-id="demo-3">                       <div class="note-icon">
+                            <svg viewBox="0 0 48 48" fill="none">
+                                <path d="M5 10C12 7 19 9 24 13V39C19 35 12 33 5 36V10Z"
+                                      stroke="currentColor"
+                                      stroke-width="3"
+                                      stroke-linejoin="round"/>
+                                <path d="M43 10C36 7 29 9 24 13V39C29 35 36 33 43 36V10Z"
+                                      stroke="currentColor"
+                                      stroke-width="3"
+                                      stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+
+                        <div class="note-info">
+                            <h3>Клеточное строение организма</h3>
+                            <p>Биология • 8 декабря, 11:17</p>
+                        </div>
+
+                        <div class="note-actions">
+                            <button class="action-button chat-button"
+                                    aria-label="Чат по конспекту">
+                                <span class="chat-symbol">✳</span>
+                            </button>
+
+                            <button class="action-button delete-button"
+                                    aria-label="Удалить конспект">
+                                <svg viewBox="0 0 40 40" fill="none">
+                                    <path d="M10 12H30M16 12V8H24V12M13 12L15 33H25L27 12"
+                                          stroke="currentColor"
+                                          stroke-width="2.5"
+                                          stroke-linecap="round"
+                                          stroke-linejoin="round"/>
+                                    <path d="M18 17V28M22 17V28"
+                                          stroke="currentColor"
+                                          stroke-width="2"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <!-- Полоса прокрутки -->
+                <div class="scroll-track">
+                    <div class="scroll-thumb"></div>
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+<script src="/scripts/app.js"></script>
+</body>
+</html>

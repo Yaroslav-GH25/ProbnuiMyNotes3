@@ -1,0 +1,110 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyNotes — ИИ-чат</title>
+
+    <link rel="stylesheet" href="../Styles/chat.css">
+</head>
+
+<body>
+
+    <div class="page">
+
+        <!-- Верхняя панель -->
+        <header class="top-bar">
+
+            <div class="user-info">
+                <div class="avatar">Я</div>
+                <span class="user-name">Ярослав</span>
+                <div class="user-divider"></div>
+
+                <a href="index.html" class="back-button">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M15 18L9 12L15 6"/>
+                    </svg>
+                    <span>Назад</span>
+                </a>
+            </div>
+
+            <div class="active-status">
+                <svg viewBox="0 0 24 24">
+                    <path d="M13 2L4 14H11L10 22L20 9H13V2Z"/>
+                </svg>
+                <span>Активный</span>
+                <span class="status-dot"></span>
+            </div>
+
+        </header>
+
+
+        <!-- Основная область чата -->
+        <main class="chat-container">
+
+            <!-- Открытие конспекта -->
+            <div class="chat-top">
+
+                <a href="note.html" class="open-note">
+                    <svg viewBox="0 0 48 48">
+                        <path d="M24 12C18 6 8 8 5 10V38C11 35 18 35 24 41"/>
+                        <path d="M24 12C30 6 40 8 43 10V38C37 35 30 35 24 41"/>
+                        <path d="M24 12V41"/>
+                    </svg>
+                    <span>Открыть конспект</span>
+                </a>
+
+                <button class="expand-button" aria-label="Развернуть чат">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M14 4H20V10"/>
+                        <path d="M20 4L11 13"/>
+                        <path d="M18 13V19H5V6H11"/>
+                    </svg>
+                </button>
+
+            </div>
+
+
+            <!-- Заголовок -->
+            <section class="chat-heading">
+                <h1>Вопросы по конспекту</h1>
+                <p>Законы Ньютона</p>
+            </section>
+
+
+            <!-- Область сообщений -->
+            <section class="messages-area" id="messagesArea">
+
+                <!-- Здесь будут появляться сообщения пользователя и ИИ -->
+
+            </section>
+
+
+            <!-- Поле ввода -->
+            <form class="message-form" id="messageForm">
+
+                <input
+                    type="text"
+                    id="messageInput"
+                    placeholder="Написать сообщение..."
+                    autocomplete="off"
+                >
+
+                <button type="submit" class="send-button" aria-label="Отправить сообщение">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M22 2L11 13"/>
+                        <path d="M22 2L15 22L11 13L2 9L22 2Z"/>
+                    </svg>
+                </button>
+
+            </form>
+
+        </main>
+
+    </div>
+
+    <script src="../Scripts/chat.js" defer></script>
+
+</body>
+</html>

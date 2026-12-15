@@ -1,0 +1,134 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MyNotes — Конспект</title>
+
+    <link rel="stylesheet" href="../Styles/note.css">
+</head>
+
+<body>
+
+    <div class="page">
+
+        <!-- Верхняя панель -->
+        <header class="top-bar">
+
+            <!-- Пользователь -->
+            <div class="user-info">
+
+                <div class="avatar">Я</div>
+
+                <span class="user-name">Ярослав</span>
+
+                <div class="user-divider"></div>
+
+            </div>
+
+
+            <!-- Заголовок конспекта -->
+            <div class="note-header">
+
+                <div class="note-title">
+
+                    <div class="book-icon">
+                        <svg viewBox="0 0 48 48">
+                            <path d="M24 13C18 7 9 8 5 11V37C11 34 18 34 24 40"/>
+                            <path d="M24 13C30 7 39 8 43 11V37C37 34 30 34 24 40"/>
+                            <path d="M24 13V40"/>
+                        </svg>
+                    </div>
+
+                    <h1>Конспект</h1>
+
+                </div>
+
+                <p class="note-subtitle">
+                    <span id="noteName">Законы Ньютона</span>
+                    <span class="separator">•</span>
+                    <span id="noteDate">10 декабря</span>
+                </p>
+
+            </div>
+
+
+            <!-- Кнопка разворачивания -->
+            <button class="expand-button" aria-label="Развернуть конспект">
+
+                <svg viewBox="0 0 24 24">
+                    <path d="M14 4H20V10"/>
+                    <path d="M20 4L11 13"/>
+                    <path d="M18 13V19H5V6H11"/>
+                </svg>
+
+            </button>
+
+        </header>
+
+
+        <!-- Основная область -->
+        <main class="note-container">
+
+            <!-- Полотно конспекта -->
+            <section class="note-content" id="noteContent">
+
+                <!-- Здесь будет отображаться текст конспекта -->
+
+            </section>
+
+
+            <!-- Нижние кнопки -->
+            <div class="note-actions">
+
+                <button class="action-button rename-button" id="renameNote">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 20H21"/>
+                        <path d="M16.5 3.5L20.5 7.5L8 20H4V16L16.5 3.5Z"/>
+                    </svg>
+
+                    <span>Сменить имя конспекта</span>
+
+                </button>
+
+
+                <button class="action-button theme-button" id="changeTheme">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 3C7 3 3 7 3 12C3 17 7 21 12 21H14C16 21 17 19 17 17C17 16 16 15 16 14H18C20 14 21 12 21 10C21 6 17 3 12 3Z"/>
+                        <circle cx="7.5" cy="10" r="1"/>
+                        <circle cx="11" cy="7" r="1"/>
+                        <circle cx="15.5" cy="8" r="1"/>
+                        <circle cx="9" cy="14" r="1"/>
+                    </svg>
+
+                    <span>Сменить тему</span>
+
+                </button>
+
+
+                <button class="action-button edit-button" id="editNote">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 20H21"/>
+                        <path d="M16.5 3.5L20.5 7.5L8 20H4V16L16.5 3.5Z"/>
+                    </svg>
+
+                    <span>Изменить конспект</span>
+
+                </button>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="../Scripts/note.js" defer></script>
+
+</body>
+</html>

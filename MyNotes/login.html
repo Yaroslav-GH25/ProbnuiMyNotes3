@@ -1,0 +1,308 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MyNotes — Авторизация</title>
+
+    <link rel="stylesheet" href="../Styles/auth.css">
+</head>
+
+<body>
+
+    <div class="page">
+
+        <!-- Верхняя панель -->
+        <header class="top-bar">
+
+            <a href="login.html" class="brand">
+
+                <div class="brand-icon">
+                    <svg viewBox="0 0 48 48">
+                        <path d="M24 13C18 7 9 8 5 11V37C11 34 18 34 24 40"/>
+                        <path d="M24 13C30 7 39 8 43 11V37C37 34 30 34 24 40"/>
+                        <path d="M24 13V40"/>
+                    </svg>
+                </div>
+
+                <span>MyNotes</span>
+
+            </a>
+
+            <div class="top-caption">
+                Твои знания всегда под рукой
+            </div>
+
+        </header>
+
+
+        <!-- Основная область -->
+        <main class="auth-main">
+
+            <section class="auth-card">
+
+                <!-- Заголовок -->
+                <div class="auth-heading">
+
+                    <div class="auth-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 21V19C20 16.8 18.2 15 16 15H8C5.8 15 4 16.8 4 19V21"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+
+                    <h1>Добро пожаловать!</h1>
+
+                    <p>
+                        Войди в аккаунт или создай новый,
+                        чтобы сохранять свои конспекты.
+                    </p>
+
+                </div>
+
+
+                <!-- Переключение форм -->
+                <div class="auth-tabs">
+
+                    <button
+                        type="button"
+                        class="auth-tab active"
+                        id="loginTab"
+                    >
+                        Вход
+                    </button>
+
+                    <button
+                        type="button"
+                        class="auth-tab"
+                        id="registerTab"
+                    >
+                        Регистрация
+                    </button>
+
+                </div>
+
+
+                <!-- Форма входа -->
+                <form class="auth-form" id="loginForm">
+
+                    <div class="form-heading">
+                        <h2>С возвращением!</h2>
+                        <p>Введи данные своего аккаунта.</p>
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="loginUsername">
+                            Имя пользователя
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="4"/>
+                                <path d="M5 21V19C5 16.8 6.8 15 9 15H15C17.2 15 19 16.8 19 19V21"/>
+                            </svg>
+
+                            <input
+                                type="text"
+                                id="loginUsername"
+                                name="username"
+                                placeholder="Например, Ярослав"
+                                autocomplete="username"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="loginPassword">
+                            Пароль
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <svg viewBox="0 0 24 24">
+                                <rect x="4" y="10" width="16" height="11" rx="2"/>
+                                <path d="M8 10V7C8 4.8 9.8 3 12 3C14.2 3 16 4.8 16 7V10"/>
+                            </svg>
+
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                name="password"
+                                placeholder="Введи пароль"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-message" id="loginMessage"></div>
+
+
+                    <button type="submit" class="submit-button">
+                        Войти в аккаунт
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M5 12H19"/>
+                            <path d="M12 5L19 12L12 19"/>
+                        </svg>
+
+                    </button>
+
+
+                    <p class="form-footer">
+                        Ещё нет аккаунта?
+                        <button type="button" class="text-button" id="goToRegister">
+                            Зарегистрироваться
+                        </button>
+                    </p>
+
+                </form>
+
+
+                <!-- Форма регистрации -->
+                <form class="auth-form hidden" id="registerForm">
+
+                    <div class="form-heading">
+                        <h2>Создай свой аккаунт</h2>
+                        <p>Это займёт всего пару минут.</p>
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="registerUsername">
+                            Имя пользователя
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="4"/>
+                                <path d="M5 21V19C5 16.8 6.8 15 9 15H15C17.2 15 19 16.8 19 19V21"/>
+                            </svg>
+
+                            <input
+                                type="text"
+                                id="registerUsername"
+                                name="username"
+                                placeholder="Придумай имя"
+                                autocomplete="username"
+                                required
+                                minlength="3"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="registerPassword">
+                            Пароль
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <svg viewBox="0 0 24 24">
+                                <rect x="4" y="10" width="16" height="11" rx="2"/>
+                                <path d="M8 10V7C8 4.8 9.8 3 12 3C14.2 3 16 4.8 16 7V10"/>
+                            </svg>
+
+                            <input
+                                type="password"
+                                id="registerPassword"
+                                name="password"
+                                placeholder="Придумай пароль"
+                                autocomplete="new-password"
+                                required
+                                minlength="8"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="confirmPassword">
+                            Повтори пароль
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <svg viewBox="0 0 24 24">
+                                <rect x="4" y="10" width="16" height="11" rx="2"/>
+                                <path d="M8 10V7C8 4.8 9.8 3 12 3C14.2 3 16 4.8 16 7V10"/>
+                            </svg>
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Введи пароль ещё раз"
+                                autocomplete="new-password"
+                                required
+                                minlength="8"
+                            >
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-message" id="registerMessage"></div>
+
+
+                    <button type="submit" class="submit-button">
+                        Создать аккаунт
+
+                        <svg viewBox="0 0 24 24">
+                            <path d="M5 12H19"/>
+                            <path d="M12 5L19 12L12 19"/>
+                        </svg>
+
+                    </button>
+
+
+                    <p class="form-footer">
+                        Уже есть аккаунт?
+                        <button type="button" class="text-button" id="goToLogin">
+                            Войти
+                        </button>
+                    </p>
+
+                </form>
+
+            </section>
+
+        </main>
+
+
+        <!-- Нижняя подпись -->
+        <footer class="page-footer">
+            MyNotes — твои лекции, твои конспекты, твои знания.
+        </footer>
+
+    </div>
+
+
+    <script src="../scripts/auth.js" defer></script>
+
+</body>
+</html>
