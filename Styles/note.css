@@ -1,0 +1,575 @@
+﻿
+/* =========================
+   ОСНОВНЫЕ НАСТРОЙКИ
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #071b59;
+
+    background:
+        radial-gradient(
+            ellipse at 20% 5%,
+            #ffffff 0%,
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #edf4ff,
+            #dceaff 55%,
+            #c9e0ff
+        );
+
+    overflow-x: hidden;
+}
+
+
+/* =========================
+   ФОНОВЫЕ ВОЛНЫ
+========================= */
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    pointer-events: none;
+    z-index: -1;
+    border-radius: 50%;
+}
+
+body::before {
+    width: 1100px;
+    height: 420px;
+    top: -250px;
+    left: -150px;
+
+    border: 65px solid rgba(112, 172, 255, 0.13);
+
+    transform: rotate(-15deg);
+}
+
+body::after {
+    width: 1000px;
+    height: 400px;
+    bottom: -270px;
+    left: 150px;
+
+    border: 65px solid rgba(112, 172, 255, 0.15);
+
+    transform: rotate(12deg);
+}
+
+
+/* =========================
+   ОБЩАЯ СТРАНИЦА
+========================= */
+
+.page {
+    width: 100%;
+    min-height: 100vh;
+
+    padding: 28px 3% 35px;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =========================
+   ВЕРХНЯЯ ПАНЕЛЬ
+========================= */
+
+.top-bar {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+
+    margin-bottom: 25px;
+}
+
+
+/* Информация о пользователе */
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.avatar {
+    width: 68px;
+    height: 68px;
+
+    border-radius: 20px;
+
+    background: linear-gradient(
+        145deg,
+        #1689ff,
+        #0065dc
+    );
+
+    box-shadow: 0 5px 15px rgba(0, 100, 220, 0.2);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    font-size: 39px;
+    font-weight: bold;
+}
+
+.user-name {
+    font-size: 27px;
+    font-weight: 700;
+    color: #071b59;
+}
+
+.user-divider {
+    width: 2px;
+    height: 42px;
+
+    background: #8ebcff;
+
+    margin-left: 18px;
+}
+
+
+/* =========================
+   ЗАГОЛОВОК КОНСПЕКТА
+========================= */
+
+.note-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.note-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+}
+
+.book-icon {
+    width: 92px;
+    height: 92px;
+
+    border-radius: 25px;
+
+    background: #d5e8ff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-icon svg {
+    width: 58px;
+    height: 58px;
+
+    fill: #0876ed;
+    stroke: #0876ed;
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.note-title h1 {
+    font-size: 43px;
+    font-weight: 700;
+    color: #071b70;
+}
+
+.note-subtitle {
+    margin-top: 8px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 25px;
+    font-weight: 500;
+    color: #456baf;
+}
+
+.separator {
+    color: #1680ed;
+}
+
+
+/* =========================
+   КНОПКА РАЗВОРАЧИВАНИЯ
+========================= */
+
+.expand-button {
+    justify-self: end;
+
+    width: 85px;
+    height: 85px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 255, 255, 0.8);
+
+    border: 1px solid #c8ddfa;
+    border-radius: 50%;
+
+    box-shadow: 0 4px 12px rgba(75, 120, 180, 0.08);
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.expand-button:hover {
+    background: white;
+    transform: scale(1.05);
+}
+
+.expand-button svg {
+    width: 37px;
+    height: 37px;
+
+    fill: none;
+    stroke: #071b70;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* =========================
+   ОСНОВНАЯ ОБЛАСТЬ
+========================= */
+
+.note-container {
+    width: 100%;
+    flex: 1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 35px;
+}
+
+
+/* Белое полотно */
+
+.note-content {
+    width: 100%;
+    flex: 1;
+
+    min-height: 350px;
+
+    padding: 45px;
+
+    background: #ffffff;
+
+    border: 1px solid rgba(210, 225, 250, 0.8);
+    border-radius: 30px;
+
+    box-shadow: 0 8px 30px rgba(75, 125, 190, 0.08);
+
+    color: #17264a;
+    font-size: 20px;
+    line-height: 1.7;
+
+    overflow-y: auto;
+}
+
+
+/* =========================
+   НИЖНИЕ КНОПКИ
+========================= */
+
+.note-actions {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 22px;
+
+    flex-wrap: wrap;
+}
+
+
+/* Общий стиль кнопок */
+
+.action-button {
+    min-height: 80px;
+
+    padding: 15px 32px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    border: 1px solid #cbdcf5;
+    border-radius: 50px;
+
+    background: rgba(255, 255, 255, 0.9);
+
+    color: #071b70;
+
+    font-family: inherit;
+    font-size: 22px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    box-shadow: 0 5px 14px rgba(75, 125, 190, 0.08);
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.action-button:hover {
+    background: white;
+    transform: translateY(-3px);
+
+    box-shadow: 0 8px 18px rgba(75, 125, 190, 0.14);
+}
+
+
+/* Иконки */
+
+.action-button svg {
+    width: 39px;
+    height: 39px;
+
+    flex-shrink: 0;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+
+/* Кнопка смены имени */
+
+.rename-button {
+    min-width: 410px;
+}
+
+
+/* Кнопка смены темы */
+
+.theme-button {
+    min-width: 315px;
+}
+
+
+/* Кнопка изменения конспекта */
+
+.edit-button {
+    min-width: 360px;
+
+    background: linear-gradient(
+        145deg,
+        #1689ff,
+        #0868e5
+    );
+
+    color: white;
+
+    border: none;
+
+    box-shadow: 0 5px 15px rgba(0, 105, 230, 0.18);
+}
+
+.edit-button:hover {
+    background: linear-gradient(
+        145deg,
+        #0876ed,
+        #005bd0
+    );
+
+    box-shadow: 0 8px 20px rgba(0, 105, 230, 0.25);
+}
+
+
+/* =========================
+   АДАПТАЦИЯ ДЛЯ ПЛАНШЕТОВ
+========================= */
+
+@media (max-width: 1100px) {
+
+    .page {
+        padding: 22px 2%;
+    }
+
+    .top-bar {
+        grid-template-columns: 1fr 1fr auto;
+    }
+
+    .avatar {
+        width: 55px;
+        height: 55px;
+        font-size: 32px;
+    }
+
+    .user-name {
+        font-size: 21px;
+    }
+
+    .note-title h1 {
+        font-size: 34px;
+    }
+
+    .book-icon {
+        width: 72px;
+        height: 72px;
+    }
+
+    .book-icon svg {
+        width: 45px;
+        height: 45px;
+    }
+
+    .note-subtitle {
+        font-size: 20px;
+    }
+
+    .expand-button {
+        width: 65px;
+        height: 65px;
+    }
+
+    .action-button {
+        min-width: auto;
+        min-height: 68px;
+        padding: 13px 22px;
+        font-size: 18px;
+        gap: 12px;
+    }
+
+    .action-button svg {
+        width: 31px;
+        height: 31px;
+    }
+}
+
+
+/* =========================
+   АДАПТАЦИЯ ДЛЯ ТЕЛЕФОНОВ
+========================= */
+
+@media (max-width: 650px) {
+
+    .page {
+        padding: 15px;
+    }
+
+    .top-bar {
+        grid-template-columns: 1fr auto;
+        row-gap: 22px;
+        margin-bottom: 25px;
+    }
+
+    .user-info {
+        gap: 10px;
+    }
+
+    .avatar {
+        width: 43px;
+        height: 43px;
+        border-radius: 13px;
+        font-size: 26px;
+    }
+
+    .user-name {
+        font-size: 17px;
+    }
+
+    .user-divider {
+        height: 29px;
+        margin-left: 4px;
+    }
+
+    .note-header {
+        grid-column: 1 / -1;
+        grid-row: 2;
+    }
+
+    .note-title {
+        gap: 12px;
+    }
+
+    .note-title h1 {
+        font-size: 30px;
+    }
+
+    .book-icon {
+        width: 58px;
+        height: 58px;
+        border-radius: 17px;
+    }
+
+    .book-icon svg {
+        width: 38px;
+        height: 38px;
+    }
+
+    .note-subtitle {
+        font-size: 16px;
+        gap: 8px;
+    }
+
+    .expand-button {
+        width: 48px;
+        height: 48px;
+    }
+
+    .expand-button svg {
+        width: 25px;
+        height: 25px;
+    }
+
+    .note-container {
+        gap: 20px;
+    }
+
+    .note-content {
+        min-height: 350px;
+        padding: 20px;
+        border-radius: 20px;
+    }
+
+    .note-actions {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        gap: 12px;
+    }
+
+    .action-button {
+        width: 100%;
+        min-height: 60px;
+
+        justify-content: center;
+
+        padding: 12px 15px;
+        font-size: 16px;
+        gap: 12px;
+    }
+
+    .action-button svg {
+        width: 27px;
+        height: 27px;
+    }
+}
